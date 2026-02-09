@@ -1,0 +1,140 @@
+import java.util.Scanner;
+public class Main {
+	public static void main(String[] args) {
+	int opcao;
+	double pagar,receber;
+	
+	Scanner sc = new Scanner(System.in); 
+		
+				System.out.println("                   BANCO BRADESCO ");
+		System.out.println("");
+		System.out.print("         Seja muito bem vindo ao bradesco");
+		System.out.println();
+		System.out.println("");
+		System.out.println("# Para acessar sua conta entre com sua conta e sua senha! # ");
+	System.out.println("");
+	
+	//dados da pessoa da classe:
+	var contas = new pessoas();
+	
+	contas.cpfconta= "12345678910";
+	contas.senhaconta = 2026;
+	contas.saldo = 2.500;
+	contas.nome = "Vinicius henrique da costa";
+	String cpf ;
+	int senha = 0;
+	
+	    
+		System.out.print("CPF = ");
+		cpf = sc.nextLine();
+		System.out.println();
+		System.out.print("SENHA = ");
+		senha = sc.nextInt();
+		System.out.println();
+		
+		if ( cpf != contas.cpfconta && senha !=  contas.senhaconta){
+		  System.out.println("CPF ou SENHA inválido"); 
+	  }else{
+	   
+System.out.println("              CONTA ACESSADA");
+
+	    System.out.println("NOME = " + contas.nome);  
+	     System.out.printf("SALDO = R$ %.3f %n", contas.saldo);
+System.out.println();
+
+System.out.println("Oque dejesa fazer " + contas.nome);	  
+
+    
+System.out.println("[ 1 ] CONSULTAR SALDO");	      
+System.out.println("[ 2 ] PAGAR ");
+System.out.println("[ 3 ] RECEBER ");	
+System.out.println("[ 4 ] HISTORICO");
+System.out.println("[ 5 ] SAIR");
+System.out.print("OPCAO = ");	    
+int opcao1 = sc.nextInt();	      
+
+switch(opcao1){
+	
+	
+	
+	 case 1:
+          
+	      System.out.printf("SALDO = R$ %.3f %n", contas.saldo);    
+	  break;  
+	
+	
+	
+	
+	    case 2:
+	     System.out.print("QUANTOS VAI PAGAR =");
+	     pagar = sc.nextDouble();
+	     
+	      
+	      if ( contas.saldo <= pagar){
+	         
+	         System.out.print("SALDO INSUFICIENTE !!!"); 
+	         System.out.printf(" SEU SALDO  É DE = R$ %.3f %n", contas.saldo); 
+    } else{
+        contas.saldo = contas.saldo - pagar ;
+        System.out.println("✓ PAGAMENTO REALIZADO COM SUCESSO ✓");
+  System.out.println();
+  System.out.printf("SALDO = R$ %.3f %n", contas.saldo); 
+  System.out.println();
+      }
+   break;
+   
+   
+   
+   
+   case 3:
+   System.out.print("QUANTOS VAI RECEBER =");
+	     receber = sc.nextDouble();
+	contas.saldo = contas.saldo + receber;
+    System.out.println(" ✓ VOCE RECEBEU ✓");
+    System.out.println();
+System.out.printf("SALDO = R$ %.3f %n", contas.saldo); 
+System.out.println();
+   break;
+   
+   
+   
+   
+   case 4:
+   
+   
+   
+   break;
+   
+   
+   
+   
+   
+   case 5:
+   
+   System.out.print(" ] OBRIGADO POR ENQUANTO [");
+   break;
+   
+
+
+
+  }
+System.out.println();
+		
+		
+	
+
+
+}
+
+
+	
+		
+		
+	}
+}
+class pessoas{
+    String nome;
+    String cpfconta;
+    int senhaconta;
+    double saldo;
+    }
